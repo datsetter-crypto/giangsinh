@@ -1,0 +1,1188 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chúc Mừng Giáng Sinh - Trần Huỳnh Nhật Phương</title>
+    <!-- Tailwind CSS for responsive layout & glassmorphism styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js for interactive 360-degree 3D rendering -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Google Fonts with full Vietnamese diacritics support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom animations and font bindings */
+        body {
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            background-color: #040814;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+
+        .font-serif-vn {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Aurora Borealis animated sky background */
+        .aurora-bg {
+            background: radial-gradient(ellipse at 50% 0%, #142850 0%, #091326 45%, #03060f 100%);
+        }
+
+        .aurora-ribbon {
+            position: fixed;
+            top: -15%;
+            left: -20%;
+            width: 140%;
+            height: 60%;
+            background: linear-gradient(
+                115deg,
+                rgba(16, 185, 129, 0.14) 0%,
+                rgba(56, 189, 248, 0.16) 30%,
+                rgba(236, 72, 153, 0.12) 60%,
+                rgba(250, 204, 21, 0.10) 100%
+            );
+            filter: blur(55px);
+            transform-origin: center;
+            animation: auroraWave 14s ease-in-out infinite alternate;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes auroraWave {
+            0% {
+                transform: rotate(-3deg) scale(1) translateY(0px);
+                opacity: 0.7;
+            }
+            50% {
+                transform: rotate(2deg) scale(1.08) translateY(18px);
+                opacity: 1;
+            }
+            100% {
+                transform: rotate(-2deg) scale(1.02) translateY(-10px);
+                opacity: 0.75;
+            }
+        }
+
+        /* Shimmering title glow */
+        .christmas-title-glow {
+            background: linear-gradient(90deg, #fde047, #ffffff, #f472b6, #fde047);
+            background-size: 250% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShimmer 5s linear infinite;
+            filter: drop-shadow(0 0 18px rgba(253, 224, 71, 0.45));
+        }
+
+        @keyframes textShimmer {
+            to {
+                background-position: 250% center;
+            }
+        }
+
+        /* Subtle glassmorphism card */
+        .glass-panel {
+            background: rgba(12, 22, 46, 0.58);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        /* Floating gentle ornament animation */
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+        .animate-float {
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="aurora-bg text-white min-h-screen flex flex-col justify-between relative selection:bg-amber-400 selection:text-slate-900">
+
+    <!-- Animated Aurora Layer -->
+    <div class="aurora-ribbon"></div>
+
+    <!-- Full-screen Interactive 3D WebGL Container (360-degree rotatable scene) -->
+    <div id="sceneContainer" class="fixed inset-0 w-full h-full z-10 cursor-grab active:cursor-grabbing touch-none"></div>
+
+    <!-- Decorative Top Corner Garland SVGs -->
+    <div class="fixed top-0 left-0 right-0 z-20 pointer-events-none flex justify-between overflow-hidden">
+        <!-- Left Holly & Bells Motif -->
+        <svg class="w-28 sm:w-40 md:w-48 h-auto opacity-90 drop-shadow-lg" viewBox="0 0 160 120" fill="none">
+            <path d="M-10,0 Q50,45 140,12" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
+            <path d="M15,15 C5,35 25,50 40,32 C35,18 22,12 15,15 Z" fill="#16a34a"/>
+            <path d="M55,26 C45,48 68,58 80,38 C74,24 62,20 55,26 Z" fill="#22c55e"/>
+            <path d="M98,21 C92,40 112,48 122,30 C116,18 105,15 98,21 Z" fill="#15803d"/>
+            <circle cx="44" cy="24" r="4.5" fill="#ef4444"/>
+            <circle cx="51" cy="29" r="4" fill="#dc2626"/>
+            <circle cx="86" cy="26" r="4.5" fill="#facc15"/>
+            <circle cx="125" cy="18" r="4" fill="#ef4444"/>
+        </svg>
+
+        <!-- Right Holly & Bells Motif -->
+        <svg class="w-28 sm:w-40 md:w-48 h-auto opacity-90 drop-shadow-lg transform scale-x-[-1]" viewBox="0 0 160 120" fill="none">
+            <path d="M-10,0 Q50,45 140,12" stroke="#15803d" stroke-width="5" stroke-linecap="round"/>
+            <path d="M15,15 C5,35 25,50 40,32 C35,18 22,12 15,15 Z" fill="#16a34a"/>
+            <path d="M55,26 C45,48 68,58 80,38 C74,24 62,20 55,26 Z" fill="#22c55e"/>
+            <path d="M98,21 C92,40 112,48 122,30 C116,18 105,15 98,21 Z" fill="#15803d"/>
+            <circle cx="44" cy="24" r="4.5" fill="#ef4444"/>
+            <circle cx="51" cy="29" r="4" fill="#dc2626"/>
+            <circle cx="86" cy="26" r="4.5" fill="#facc15"/>
+            <circle cx="125" cy="18" r="4" fill="#ef4444"/>
+        </svg>
+    </div>
+
+    <!-- Header Section: Festive Title & Dedication -->
+    <header class="relative z-20 pt-4 sm:pt-6 px-4 text-center pointer-events-none">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-amber-300/30 text-amber-200 text-xs sm:text-sm font-medium tracking-wider uppercase mb-1 shadow-md">
+            <span>❄</span>
+            <span>Mùa Lễ Hội An Lành &amp; Rực Rỡ</span>
+            <span>❄</span>
+        </div>
+        <h1 class="font-script text-4xl sm:text-6xl md:text-7xl christmas-title-glow leading-tight py-1">
+            Chúc Mừng Giáng Sinh
+        </h1>
+        <p class="font-serif-vn italic text-base sm:text-xl md:text-2xl text-amber-100/95 drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] max-w-2xl mx-auto">
+            Thân tặng <span class="font-bold text-amber-300 not-italic tracking-wide">Trần Huỳnh Nhật Phương</span>
+        </p>
+    </header>
+
+    <!-- Spacer so the center tree canvas shines unobstructed -->
+    <main class="flex-grow relative z-10 pointer-events-none"></main>
+
+    <!-- Bottom Greeting Card & Interactive Controls -->
+    <footer class="relative z-20 px-3 sm:px-6 pb-4 sm:pb-6 pt-2 flex flex-col items-center gap-3 pointer-events-none">
+        
+        <!-- Heartfelt Christmas Message Box -->
+        <div class="glass-panel rounded-2xl px-4 py-3 sm:px-6 sm:py-3.5 max-w-xl w-full text-center pointer-events-auto transition-transform duration-300 hover:scale-[1.01]">
+            <p class="text-xs sm:text-sm md:text-base text-slate-100 leading-relaxed">
+                Chúc <span class="text-amber-300 font-semibold">Trần Huỳnh Nhật Phương</span> một mùa Giáng Sinh ngập tràn tiếng cười, ấm áp yêu thương, vạn điều bình an và rạng rỡ như những ánh sao đêm Noel! ✨🎄
+            </p>
+        </div>
+
+        <!-- Interactive Control Bar -->
+        <div class="glass-panel rounded-full p-1.5 sm:p-2 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2.5 pointer-events-auto max-w-full">
+            
+            <!-- Theme Mode Switcher -->
+            <button id="btnTheme" type="button"
+                class="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-gradient-to-r from-rose-500 via-amber-500 to-emerald-500 text-white shadow-lg hover:brightness-110 active:scale-95 transition-all cursor-pointer">
+                <span id="themeIcon">🌈</span>
+                <span id="themeLabel">Đa Sắc Rực Rỡ</span>
+            </button>
+
+            <!-- Fireworks Burst Trigger -->
+            <button id="btnFireworks" type="button"
+                class="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 text-amber-200 border border-amber-300/30 shadow-md active:scale-95 transition-all cursor-pointer">
+                <span>🎆</span>
+                <span>Pháo Hoa Noel</span>
+            </button>
+
+            <!-- Auto-Rotation 360 Toggle -->
+            <button id="btnAutoRotate" type="button"
+                class="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-emerald-500/25 hover:bg-emerald-500/35 text-emerald-200 border border-emerald-300/40 shadow-md active:scale-95 transition-all cursor-pointer">
+                <span id="rotateIcon">🔄</span>
+                <span id="rotateLabel">Tự Xoay 360°</span>
+            </button>
+
+            <!-- Music Box Chime Toggle -->
+            <button id="btnMusic" type="button"
+                class="flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 text-cyan-200 border border-cyan-300/30 shadow-md active:scale-95 transition-all cursor-pointer">
+                <span id="musicIcon">🔇</span>
+                <span id="musicLabel">Nhạc Chuông Noel</span>
+            </button>
+        </div>
+
+        <p class="text-[11px] sm:text-xs text-slate-300/80 text-center pointer-events-none">
+            ✨ Kéo để xoay 360° • Cuộn/Chụm để thu phóng • Chạm để bắn pháo hoa ✨
+        </p>
+    </footer>
+
+    <!-- Decorative Bottom Snowdrift & Gift Boxes SVG -->
+    <div class="fixed bottom-0 left-0 right-0 z-10 pointer-events-none overflow-hidden">
+        <svg class="w-full h-16 sm:h-24 preserve-3d" viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path d="M0,75 C320,115 540,45 880,80 C1140,105 1310,60 1440,75 L1440,120 L0,120 Z" fill="rgba(226, 232, 240, 0.14)"/>
+            <path d="M0,92 C280,65 620,115 960,85 C1210,65 1350,95 1440,88 L1440,120 L0,120 Z" fill="rgba(248, 250, 252, 0.22)"/>
+        </svg>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * CHÚC MỪNG GIÁNG SINH - TRẦN HUỲNH NHẬT PHƯƠNG (360° 3D INTERACTIVE EDITION)
+         * Three.js 3D Text-Formed Christmas Tree, Ornaments, Snowflakes & Fireworks
+         * ============================================================================
+         */
+
+        const container = document.getElementById('sceneContainer');
+
+        // Target name & tokens used to construct the 3D Christmas tree
+        const TARGET_NAME = "Trần Huỳnh Nhật Phương";
+        const NAME_TOKENS = ["Trần", "Huỳnh", "Nhật", "Phương"];
+
+        // Color Palettes for the 3 interactive lighting modes
+        const COLOR_THEMES = [
+            {
+                id: 'rainbow',
+                name: 'Đa Sắc Rực Rỡ',
+                icon: '🌈',
+                colors: ['#ff3b6b', '#ffbe0b', '#00f5d4', '#38bdf8', '#fb5607', '#c77dff', '#4ade80', '#f472b6'],
+                garlandColor: '#fde047',
+                starColor: '#fef08a',
+                trunkColors: ['#f59e0b', '#d97706', '#fbbf24']
+            },
+            {
+                id: 'gold',
+                name: 'Vàng Đỏ Ấm Áp',
+                icon: '✨',
+                colors: ['#fde047', '#f59e0b', '#ef4444', '#fb7185', '#fef3c7', '#dc2626', '#fbbf24'],
+                garlandColor: '#ffffff',
+                starColor: '#fde047',
+                trunkColors: ['#d97706', '#b45309', '#f59e0b']
+            },
+            {
+                id: 'frost',
+                name: 'Băng Giá Lung Linh',
+                icon: '❄️',
+                colors: ['#e0f2fe', '#38bdf8', '#22d3ee', '#a5f3fc', '#818cf8', '#f0f9ff', '#67e8f9'],
+                garlandColor: '#e0f2fe',
+                starColor: '#ffffff',
+                trunkColors: ['#94a3b8', '#cbd5e1', '#64748b']
+            }
+        ];
+
+        let currentThemeIdx = 0;
+        let autoRotate = true;
+
+        // Three.js core objects
+        let scene, camera, renderer;
+        let treeGroup;               // Root 3D group rotated 360° by user or auto-spin
+        let textSpriteItems = [];    // Sprites displaying "Trần Huỳnh Nhật Phương" around the 3D cone
+        let ornamentMeshes = [];     // 3D glowing baubles & crystal snowflakes
+        let garlandMeshes = [];      // 3D spiral ribbon lights
+        let starGroup;               // Radiant 3D star topper
+        let snowPoints;              // 3D falling snow particle system
+        let sparklePoints;           // 3D ambient floating fireflies
+        let fireworkSystems = [];    // Active 3D firework bursts
+
+        // 360° Spherical Orbit Camera Control State
+        let spherical = {
+            theta: 0,                // Horizontal 360° angle (radians)
+            phi: Math.PI * 0.46,     // Vertical tilt angle
+            radius: 25               // Zoom distance
+        };
+        let targetSpherical = {
+            theta: 0,
+            phi: Math.PI * 0.46,
+            radius: 25
+        };
+        const TARGET_CENTER = new THREE.Vector3(0, 0.5, 0);
+
+        // Pointer & Touch Gesture State
+        let isDragging = false;
+        let dragDistance = 0;
+        let prevPointer = { x: 0, y: 0 };
+        let initialPinchDist = null;
+        let initialPinchRadius = 25;
+
+        // Raycaster for clicking in 3D space to spawn fireworks
+        const raycaster = new THREE.Raycaster();
+        const pointerNDC = new THREE.Vector2();
+
+        /**
+         * Creates a crisp, high-DPI glowing CanvasTexture for a given Vietnamese text string
+         */
+        function createTextTexture(text, colorHex, fontSizePx = 48) {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            const fontStr = `700 ${fontSizePx}px "Be Vietnam Pro", sans-serif`;
+            ctx.font = fontStr;
+            const metrics = ctx.measureText(text);
+            const padding = 28;
+
+            canvas.width = Math.ceil(metrics.width + padding * 2);
+            canvas.height = Math.ceil(fontSizePx * 1.65 + padding);
+
+            ctx.font = fontStr;
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            // Outer festive glow
+            ctx.shadowColor = colorHex;
+            ctx.shadowBlur = 16;
+            ctx.fillStyle = colorHex;
+            ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+
+            // Crisp bright inner core for readability from any 360° angle
+            ctx.shadowBlur = 4;
+            ctx.fillStyle = '#ffffff';
+            ctx.globalAlpha = 0.45;
+            ctx.fillText(text, canvas.width / 2, canvas.height / 2);
+
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.needsUpdate = true;
+            return {
+                texture,
+                aspect: canvas.width / canvas.height
+            };
+        }
+
+        /**
+         * Creates a soft radial glow texture for particles, stars, and snow
+         */
+        function createGlowParticleTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 64;
+            canvas.height = 64;
+            const ctx = canvas.getContext('2d');
+
+            const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+            grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+            grad.addColorStop(0.35, 'rgba(255, 255, 255, 0.7)');
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 64, 64);
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.needsUpdate = true;
+            return tex;
+        }
+
+        const glowTexture = createGlowParticleTexture();
+
+        /**
+         * Initializes the Three.js WebGLRenderer, Scene, Lights, and 3D Christmas Tree
+         */
+        function init3DScene() {
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+
+            scene = new THREE.Scene();
+            scene.fog = new THREE.FogExp2(0x040814, 0.015);
+
+            camera = new THREE.PerspectiveCamera(46, w / h, 0.1, 150);
+            updateCameraRadiusForViewport();
+            spherical.radius = targetSpherical.radius;
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+            renderer.setSize(w, h);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            container.innerHTML = '';
+            container.appendChild(renderer.domElement);
+
+            // Scene Lighting for 3D ornaments, star & gifts
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.75);
+            scene.add(ambientLight);
+
+            const topStarLight = new THREE.PointLight(0xfef08a, 2.2, 35);
+            topStarLight.position.set(0, 9.2, 0);
+            scene.add(topStarLight);
+
+            const warmFillLight = new THREE.PointLight(0xf472b6, 1.2, 30);
+            warmFillLight.position.set(8, 2, 8);
+            scene.add(warmFillLight);
+
+            const coolFillLight = new THREE.PointLight(0x38bdf8, 1.2, 30);
+            coolFillLight.position.set(-8, -1, -8);
+            scene.add(coolFillLight);
+
+            treeGroup = new THREE.Group();
+            scene.add(treeGroup);
+
+            build3DChristmasTree();
+            build3DSnowAndSparkles();
+            setupControls();
+        }
+
+        function updateCameraRadiusForViewport() {
+            const aspect = window.innerWidth / window.innerHeight;
+            targetSpherical.radius = aspect < 0.75 ? 31 : (aspect < 1.1 ? 26 : 23);
+        }
+
+        /**
+         * Constructs the full 360° 3D Christmas Tree formed from "Trần Huỳnh Nhật Phương",
+         * complete with helical text layers, 3D ornaments, garland lights, star & gifts.
+         */
+        function build3DChristmasTree() {
+            // Clear existing children if rebuilding
+            while (treeGroup.children.length > 0) {
+                treeGroup.remove(treeGroup.children[0]);
+            }
+            textSpriteItems = [];
+            ornamentMeshes = [];
+            garlandMeshes = [];
+
+            const theme = COLOR_THEMES[currentThemeIdx];
+            const treeBottomY = -6.2;
+            const treeHeight = 13.6;
+            const treeTopY = treeBottomY + treeHeight;
+            const maxRadius = 5.4;
+            const tiers = 5;
+
+            // 1. Build 3D Foliage Layers formed by "Trần Huỳnh Nhật Phương" wrapping 360° around the cone
+            const totalRings = 24;
+            for (let r = 0; r < totalRings; r++) {
+                const progress = r / (totalRings - 1); // 0 (top) -> 1 (bottom)
+                const y = treeTopY - 0.55 - progress * (treeHeight - 0.6);
+
+                // Scalloped 5-tier pine branch silhouette
+                const tierFloat = progress * tiers;
+                const tierLocal = tierFloat - Math.floor(tierFloat);
+                const baseExp = Math.pow(progress, 0.9);
+                const flare = (0.62 + 0.38 * tierLocal) * (0.14 + 0.86 * baseExp);
+                const ringRadius = Math.max(0.45, maxRadius * flare);
+
+                // Number of name phrases placed around the 360° circumference of this ring
+                const circumference = 2 * Math.PI * ringRadius;
+                const countAround = Math.max(1, Math.min(10, Math.round(circumference / 3.4)));
+
+                for (let c = 0; c < countAround; c++) {
+                    const angle = (c / countAround) * Math.PI * 2 + r * 0.45;
+                    const x = Math.cos(angle) * ringRadius;
+                    const z = Math.sin(angle) * ringRadius;
+
+                    // Top peak displays full name prominently; rings display full name or alternating tokens
+                    const labelText = (r <= 1 || countAround <= 4)
+                        ? TARGET_NAME
+                        : (c % 2 === 0 ? TARGET_NAME : `${NAME_TOKENS[(r + c) % 4]} ★ ${NAME_TOKENS[(r + c + 1) % 4]}`);
+
+                    const colorIdx = (r + c) % theme.colors.length;
+                    const colorHex = theme.colors[colorIdx];
+                    const { texture, aspect } = createTextTexture(labelText, colorHex, 44);
+
+                    const spriteMat = new THREE.SpriteMaterial({
+                        map: texture,
+                        transparent: true,
+                        depthWrite: false,
+                        blending: THREE.AdditiveBlending
+                    });
+
+                    const sprite = new THREE.Sprite(spriteMat);
+                    const scaleH = 0.62 + progress * 0.22;
+                    sprite.scale.set(scaleH * aspect, scaleH, 1);
+                    sprite.position.set(x, y, z);
+
+                    treeGroup.add(sprite);
+                    textSpriteItems.push({
+                        sprite,
+                        labelText,
+                        isTrunk: false,
+                        colorOffset: r + c,
+                        phase: Math.random() * Math.PI * 2,
+                        baseScaleX: scaleH * aspect,
+                        baseScaleY: scaleH
+                    });
+                }
+
+                // 2. Add 3D Glowing Baubles & Crystal Snowflakes on outer branch tips
+                if (r > 1 && r % 2 === 0) {
+                    const ornamentCount = Math.max(3, Math.round(ringRadius * 1.6));
+                    for (let o = 0; o < ornamentCount; o++) {
+                        const oAngle = (o / ornamentCount) * Math.PI * 2 + r * 0.7;
+                        const ox = Math.cos(oAngle) * (ringRadius + 0.25);
+                        const oz = Math.sin(oAngle) * (ringRadius + 0.25);
+                        const oColor = theme.colors[(r * 2 + o) % theme.colors.length];
+
+                        const isCrystal = (r + o) % 3 === 0;
+                        let mesh;
+
+                        if (isCrystal) {
+                            // 3D Octahedron ice crystal motif
+                            const geo = new THREE.OctahedronGeometry(0.22, 0);
+                            const mat = new THREE.MeshStandardMaterial({
+                                color: '#ffffff',
+                                emissive: oColor,
+                                emissiveIntensity: 0.85,
+                                roughness: 0.15,
+                                metalness: 0.6
+                            });
+                            mesh = new THREE.Mesh(geo, mat);
+                        } else {
+                            // 3D Glossy Christmas Bauble
+                            const geo = new THREE.SphereGeometry(0.19, 16, 16);
+                            const mat = new THREE.MeshStandardMaterial({
+                                color: oColor,
+                                emissive: oColor,
+                                emissiveIntensity: 0.65,
+                                roughness: 0.2,
+                                metalness: 0.7
+                            });
+                            mesh = new THREE.Mesh(geo, mat);
+                        }
+
+                        mesh.position.set(ox, y - 0.1, oz);
+                        treeGroup.add(mesh);
+                        ornamentMeshes.push({
+                            mesh,
+                            colorIndex: r * 2 + o,
+                            phase: Math.random() * Math.PI * 2,
+                            isCrystal
+                        });
+                    }
+                }
+            }
+
+            // 3. Build 3D Tree Trunk formed by stacked "Trần Huỳnh Nhật Phương" cylinders
+            const trunkRings = 4;
+            for (let tr = 0; tr < trunkRings; tr++) {
+                const ty = treeBottomY - 0.45 - tr * 0.55;
+                const trunkRadius = 0.95;
+                for (let k = 0; k < 3; k++) {
+                    const angle = (k / 3) * Math.PI * 2 + tr * 0.5;
+                    const colorHex = theme.trunkColors[tr % theme.trunkColors.length];
+                    const { texture, aspect } = createTextTexture(TARGET_NAME, colorHex, 38);
+                    const spriteMat = new THREE.SpriteMaterial({
+                        map: texture,
+                        transparent: true,
+                        depthWrite: false
+                    });
+                    const sprite = new THREE.Sprite(spriteMat);
+                    sprite.scale.set(0.52 * aspect, 0.52, 1);
+                    sprite.position.set(
+                        Math.cos(angle) * trunkRadius,
+                        ty,
+                        Math.sin(angle) * trunkRadius
+                    );
+                    treeGroup.add(sprite);
+                    textSpriteItems.push({
+                        sprite,
+                        labelText: TARGET_NAME,
+                        isTrunk: true,
+                        colorOffset: tr,
+                        phase: tr,
+                        baseScaleX: 0.52 * aspect,
+                        baseScaleY: 0.52
+                    });
+                }
+            }
+
+            // 4. Build 3D Helical Glowing Garland Ribbon wrapping 360° from top to bottom
+            const garlandTotal = 160;
+            const turns = 4;
+            const beadGeo = new THREE.SphereGeometry(0.11, 10, 10);
+
+            for (let i = 0; i <= garlandTotal; i++) {
+                const t = i / garlandTotal;
+                const gy = treeTopY - 0.4 - t * (treeHeight - 0.5);
+                const tierFloat = t * tiers;
+                const tierLocal = tierFloat - Math.floor(tierFloat);
+                const baseExp = Math.pow(t, 0.9);
+                const flare = (0.65 + 0.35 * tierLocal) * (0.14 + 0.86 * baseExp);
+                const r = maxRadius * flare + 0.22;
+
+                const angle = t * Math.PI * 2 * turns;
+                const beadMat = new THREE.MeshBasicMaterial({
+                    color: i % 3 === 0 ? '#ffffff' : theme.garlandColor
+                });
+                const bead = new THREE.Mesh(beadGeo, beadMat);
+                bead.position.set(Math.cos(angle) * r, gy, Math.sin(angle) * r);
+                treeGroup.add(bead);
+                garlandMeshes.push({ mesh: bead, index: i });
+            }
+
+            // 5. Build Radiant 3D Star Topper
+            starGroup = new THREE.Group();
+            starGroup.position.set(0, treeTopY + 0.45, 0);
+
+            const starShape = new THREE.Shape();
+            const spikes = 5;
+            const outerR = 0.95;
+            const innerR = 0.42;
+            for (let i = 0; i < spikes * 2; i++) {
+                const r = i % 2 === 0 ? outerR : innerR;
+                const a = (i * Math.PI) / spikes + Math.PI / 2;
+                const sx = Math.cos(a) * r;
+                const sy = Math.sin(a) * r;
+                if (i === 0) starShape.moveTo(sx, sy);
+                else starShape.lineTo(sx, sy);
+            }
+            starShape.closePath();
+
+            const extrudeSettings = {
+                depth: 0.24,
+                bevelEnabled: true,
+                bevelSegments: 2,
+                steps: 1,
+                bevelSize: 0.08,
+                bevelThickness: 0.08
+            };
+            const starGeo = new THREE.ExtrudeGeometry(starShape, extrudeSettings);
+            starGeo.center();
+            const starMat = new THREE.MeshStandardMaterial({
+                color: theme.starColor,
+                emissive: '#facc15',
+                emissiveIntensity: 1.1,
+                roughness: 0.15,
+                metalness: 0.8
+            });
+            const starMesh = new THREE.Mesh(starGeo, starMat);
+            starGroup.add(starMesh);
+
+            // Halo sprite around the 3D star
+            const haloMat = new THREE.SpriteMaterial({
+                map: glowTexture,
+                color: 0xfef08a,
+                transparent: true,
+                opacity: 0.85,
+                blending: THREE.AdditiveBlending
+            });
+            const haloSprite = new THREE.Sprite(haloMat);
+            haloSprite.scale.set(3.8, 3.8, 1);
+            starGroup.add(haloSprite);
+
+            treeGroup.add(starGroup);
+
+            // 6. Build 3D Snow Ring Platform & Wrapped Gift Boxes around the base
+            const baseY = treeBottomY - 2.45;
+            const platformGeo = new THREE.CylinderGeometry(5.8, 6.2, 0.25, 48);
+            const platformMat = new THREE.MeshStandardMaterial({
+                color: 0xe2e8f0,
+                emissive: 0x1e293b,
+                roughness: 0.85,
+                transparent: true,
+                opacity: 0.35
+            });
+            const platform = new THREE.Mesh(platformGeo, platformMat);
+            platform.position.set(0, baseY - 0.12, 0);
+            treeGroup.add(platform);
+
+            const giftSpecs = [
+                { angle: 0.4, dist: 2.3, w: 1.1, h: 0.9, d: 1.1, box: 0xef4444, ribbon: 0xfde047 },
+                { angle: 1.6, dist: 2.6, w: 0.9, h: 1.1, d: 0.9, box: 0x10b981, ribbon: 0xffffff },
+                { angle: 2.8, dist: 2.2, w: 1.2, h: 0.85, d: 1.0, box: 0x3b82f6, ribbon: 0xfde047 },
+                { angle: 4.1, dist: 2.5, w: 1.0, h: 1.0, d: 1.0, box: 0xec4899, ribbon: 0xfef08a },
+                { angle: 5.3, dist: 2.1, w: 0.85, h: 0.75, d: 0.85, box: 0x8b5cf6, ribbon: 0xfde047 }
+            ];
+
+            giftSpecs.forEach(g => {
+                const gift = new THREE.Group();
+                const boxMesh = new THREE.Mesh(
+                    new THREE.BoxGeometry(g.w, g.h, g.d),
+                    new THREE.MeshStandardMaterial({ color: g.box, roughness: 0.35 })
+                );
+                gift.add(boxMesh);
+
+                const ribMat = new THREE.MeshStandardMaterial({
+                    color: g.ribbon,
+                    emissive: g.ribbon,
+                    emissiveIntensity: 0.25
+                });
+                const rib1 = new THREE.Mesh(new THREE.BoxGeometry(g.w + 0.04, g.h + 0.04, g.d * 0.18), ribMat);
+                const rib2 = new THREE.Mesh(new THREE.BoxGeometry(g.w * 0.18, g.h + 0.04, g.d + 0.04), ribMat);
+                gift.add(rib1, rib2);
+
+                gift.position.set(
+                    Math.cos(g.angle) * g.dist,
+                    baseY + g.h / 2,
+                    Math.sin(g.angle) * g.dist
+                );
+                gift.rotation.y = g.angle + 0.5;
+                treeGroup.add(gift);
+            });
+        }
+
+        /**
+         * Creates 3D falling snowflakes and golden fireflies surrounding the 360° scene
+         */
+        function build3DSnowAndSparkles() {
+            const snowCount = 450;
+            const snowGeo = new THREE.BufferGeometry();
+            const snowPos = new Float32Array(snowCount * 3);
+            const snowVel = new Float32Array(snowCount);
+
+            for (let i = 0; i < snowCount; i++) {
+                snowPos[i * 3] = (Math.random() - 0.5) * 38;
+                snowPos[i * 3 + 1] = (Math.random() - 0.5) * 28;
+                snowPos[i * 3 + 2] = (Math.random() - 0.5) * 38;
+                snowVel[i] = 0.025 + Math.random() * 0.05;
+            }
+            snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
+            snowGeo.userData.velocities = snowVel;
+
+            const snowMat = new THREE.PointsMaterial({
+                color: 0xffffff,
+                size: 0.35,
+                map: glowTexture,
+                transparent: true,
+                opacity: 0.85,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            });
+            snowPoints = new THREE.Points(snowGeo, snowMat);
+            scene.add(snowPoints);
+
+            // Golden Fireflies orbiting the tree
+            const sparkleCount = 90;
+            const sparkleGeo = new THREE.BufferGeometry();
+            const sparklePos = new Float32Array(sparkleCount * 3);
+            for (let i = 0; i < sparkleCount; i++) {
+                const r = 3 + Math.random() * 9;
+                const a = Math.random() * Math.PI * 2;
+                sparklePos[i * 3] = Math.cos(a) * r;
+                sparklePos[i * 3 + 1] = -7 + Math.random() * 17;
+                sparklePos[i * 3 + 2] = Math.sin(a) * r;
+            }
+            sparkleGeo.setAttribute('position', new THREE.BufferAttribute(sparklePos, 3));
+            const sparkleMat = new THREE.PointsMaterial({
+                color: 0xfde047,
+                size: 0.42,
+                map: glowTexture,
+                transparent: true,
+                opacity: 0.9,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            });
+            sparklePoints = new THREE.Points(sparkleGeo, sparkleMat);
+            scene.add(sparklePoints);
+        }
+
+        /**
+         * Spawns a 3D spherical firework explosion at a 3D world position
+         */
+        function spawn3DFirework(worldPos) {
+            const theme = COLOR_THEMES[currentThemeIdx];
+            const count = 65;
+            const geo = new THREE.BufferGeometry();
+            const positions = new Float32Array(count * 3);
+            const colors = new Float32Array(count * 3);
+            const velocities = [];
+
+            const baseHex = theme.colors[Math.floor(Math.random() * theme.colors.length)];
+
+            for (let i = 0; i < count; i++) {
+                positions[i * 3] = worldPos.x;
+                positions[i * 3 + 1] = worldPos.y;
+                positions[i * 3 + 2] = worldPos.z;
+
+                // Uniform spherical distribution
+                const u = Math.random();
+                const v = Math.random();
+                const theta = u * 2.0 * Math.PI;
+                const phi = Math.acos(2.0 * v - 1.0);
+                const speed = 0.08 + Math.random() * 0.16;
+
+                velocities.push({
+                    vx: Math.sin(phi) * Math.cos(theta) * speed,
+                    vy: Math.sin(phi) * Math.sin(theta) * speed,
+                    vz: Math.cos(phi) * speed
+                });
+
+                const hex = i % 2 === 0
+                    ? baseHex
+                    : theme.colors[Math.floor(Math.random() * theme.colors.length)];
+                const c = new THREE.Color(hex);
+                colors[i * 3] = c.r;
+                colors[i * 3 + 1] = c.g;
+                colors[i * 3 + 2] = c.b;
+            }
+
+            geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+            geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+
+            const mat = new THREE.PointsMaterial({
+                size: 0.55,
+                map: glowTexture,
+                vertexColors: true,
+                transparent: true,
+                opacity: 1,
+                depthWrite: false,
+                blending: THREE.AdditiveBlending
+            });
+
+            const points = new THREE.Points(geo, mat);
+            scene.add(points);
+            fireworkSystems.push({
+                points,
+                velocities,
+                life: 1.0
+            });
+        }
+
+        /**
+         * Sets up 360° mouse drag, touch swipe, wheel zoom, pinch zoom, and tap fireworks
+         */
+        function setupControls() {
+            const dom = renderer.domElement;
+
+            // Mouse Drag for 360° Rotation
+            dom.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                dragDistance = 0;
+                prevPointer = { x: e.clientX, y: e.clientY };
+            });
+
+            window.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const dx = e.clientX - prevPointer.x;
+                const dy = e.clientY - prevPointer.y;
+                dragDistance += Math.hypot(dx, dy);
+
+                targetSpherical.theta -= dx * 0.0085;
+                targetSpherical.phi = Math.max(
+                    0.35,
+                    Math.min(Math.PI * 0.62, targetSpherical.phi - dy * 0.0065)
+                );
+                prevPointer = { x: e.clientX, y: e.clientY };
+            });
+
+            window.addEventListener('mouseup', (e) => {
+                if (isDragging && dragDistance < 6) {
+                    triggerFireworkAtScreenPoint(e.clientX, e.clientY);
+                }
+                isDragging = false;
+            });
+
+            // Mouse Wheel Zoom
+            dom.addEventListener('wheel', (e) => {
+                e.preventDefault();
+                targetSpherical.radius = Math.max(12, Math.min(40, targetSpherical.radius + e.deltaY * 0.015));
+            }, { passive: false });
+
+            // Touch Drag (1 finger = 360° rotate) & Pinch (2 fingers = zoom)
+            dom.addEventListener('touchstart', (e) => {
+                if (e.touches.length === 1) {
+                    isDragging = true;
+                    dragDistance = 0;
+                    prevPointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                } else if (e.touches.length === 2) {
+                    isDragging = false;
+                    initialPinchDist = Math.hypot(
+                        e.touches[0].clientX - e.touches[1].clientX,
+                        e.touches[0].clientY - e.touches[1].clientY
+                    );
+                    initialPinchRadius = targetSpherical.radius;
+                }
+            }, { passive: true });
+
+            dom.addEventListener('touchmove', (e) => {
+                if (e.touches.length === 1 && isDragging) {
+                    const dx = e.touches[0].clientX - prevPointer.x;
+                    const dy = e.touches[0].clientY - prevPointer.y;
+                    dragDistance += Math.hypot(dx, dy);
+
+                    targetSpherical.theta -= dx * 0.01;
+                    targetSpherical.phi = Math.max(
+                        0.35,
+                        Math.min(Math.PI * 0.62, targetSpherical.phi - dy * 0.0075)
+                    );
+                    prevPointer = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+                } else if (e.touches.length === 2 && initialPinchDist) {
+                    const currentDist = Math.hypot(
+                        e.touches[0].clientX - e.touches[1].clientX,
+                        e.touches[0].clientY - e.touches[1].clientY
+                    );
+                    const scale = initialPinchDist / Math.max(10, currentDist);
+                    targetSpherical.radius = Math.max(12, Math.min(40, initialPinchRadius * scale));
+                }
+            }, { passive: true });
+
+            dom.addEventListener('touchend', (e) => {
+                if (isDragging && dragDistance < 8 && e.changedTouches.length > 0) {
+                    const t = e.changedTouches[0];
+                    triggerFireworkAtScreenPoint(t.clientX, t.clientY);
+                }
+                isDragging = false;
+                if (e.touches.length < 2) {
+                    initialPinchDist = null;
+                }
+            });
+        }
+
+        /**
+         * Projects screen tap coordinates into 3D space to launch a firework
+         */
+        function triggerFireworkAtScreenPoint(clientX, clientY) {
+            pointerNDC.x = (clientX / window.innerWidth) * 2 - 1;
+            pointerNDC.y = -(clientY / window.innerHeight) * 2 + 1;
+
+            raycaster.setFromCamera(pointerNDC, camera);
+            const targetPoint = new THREE.Vector3();
+            raycaster.ray.at(spherical.radius * 0.78, targetPoint);
+            spawn3DFirework(targetPoint);
+        }
+
+        /**
+         * Main 60fps 3D Animation Loop
+         */
+        let clockTime = 0;
+        function animate() {
+            requestAnimationFrame(animate);
+            clockTime += 0.025;
+
+            // Smooth 360° auto-rotation when user isn't dragging
+            if (autoRotate && !isDragging) {
+                targetSpherical.theta += 0.0055;
+            }
+
+            // Damped interpolation for silky-smooth 360° camera movement
+            spherical.theta += (targetSpherical.theta - spherical.theta) * 0.09;
+            spherical.phi += (targetSpherical.phi - spherical.phi) * 0.09;
+            spherical.radius += (targetSpherical.radius - spherical.radius) * 0.09;
+
+            camera.position.x = TARGET_CENTER.x + spherical.radius * Math.sin(spherical.phi) * Math.sin(spherical.theta);
+            camera.position.y = TARGET_CENTER.y + spherical.radius * Math.cos(spherical.phi);
+            camera.position.z = TARGET_CENTER.z + spherical.radius * Math.sin(spherical.phi) * Math.cos(spherical.theta);
+            camera.lookAt(TARGET_CENTER);
+
+            // Pulse text sprites gently
+            for (let i = 0; i < textSpriteItems.length; i++) {
+                const item = textSpriteItems[i];
+                if (!item.isTrunk) {
+                    const pulse = 1 + 0.06 * Math.sin(clockTime * 2.5 + item.phase);
+                    item.sprite.scale.set(item.baseScaleX * pulse, item.baseScaleY * pulse, 1);
+                }
+            }
+
+            // Twinkle 3D ornaments & rotate crystal snowflakes
+            for (let i = 0; i < ornamentMeshes.length; i++) {
+                const orn = ornamentMeshes[i];
+                const scalePulse = 0.88 + 0.22 * Math.sin(clockTime * 3.5 + orn.phase);
+                orn.mesh.scale.setScalar(scalePulse);
+                if (orn.isCrystal) {
+                    orn.mesh.rotation.y += 0.03;
+                    orn.mesh.rotation.x += 0.02;
+                }
+            }
+
+            // Twinkle spiral garland beads
+            for (let i = 0; i < garlandMeshes.length; i++) {
+                const g = garlandMeshes[i];
+                const s = 0.75 + 0.45 * Math.sin(clockTime * 4.5 + g.index * 0.3);
+                g.mesh.scale.setScalar(s);
+            }
+
+            // Spin & pulse the 3D Star Topper
+            if (starGroup) {
+                starGroup.rotation.y = clockTime * 0.9;
+                const starScale = 1 + 0.1 * Math.sin(clockTime * 3.5);
+                starGroup.scale.setScalar(starScale);
+            }
+
+            // Animate 3D Falling Snowflakes
+            if (snowPoints) {
+                const posAttr = snowPoints.geometry.attributes.position;
+                const vels = snowPoints.geometry.userData.velocities;
+                for (let i = 0; i < vels.length; i++) {
+                    let y = posAttr.getY(i) - vels[i];
+                    let x = posAttr.getX(i) + Math.sin(clockTime + i) * 0.012;
+                    if (y < -12) {
+                        y = 16;
+                        x = (Math.random() - 0.5) * 38;
+                    }
+                    posAttr.setY(i, y);
+                    posAttr.setX(i, x);
+                }
+                posAttr.needsUpdate = true;
+            }
+
+            // Orbit Golden Fireflies
+            if (sparklePoints) {
+                sparklePoints.rotation.y = clockTime * 0.15;
+            }
+
+            // Update 3D Firework Bursts
+            for (let i = fireworkSystems.length - 1; i >= 0; i--) {
+                const fw = fireworkSystems[i];
+                fw.life -= 0.016;
+                if (fw.life <= 0) {
+                    scene.remove(fw.points);
+                    fw.points.geometry.dispose();
+                    fw.points.material.dispose();
+                    fireworkSystems.splice(i, 1);
+                    continue;
+                }
+
+                const posAttr = fw.points.geometry.attributes.position;
+                for (let p = 0; p < fw.velocities.length; p++) {
+                    const v = fw.velocities[p];
+                    posAttr.setX(p, posAttr.getX(p) + v.vx);
+                    posAttr.setY(p, posAttr.getY(p) + v.vy);
+                    posAttr.setZ(p, posAttr.getZ(p) + v.vz);
+                    v.vy -= 0.0022; // Gentle 3D gravity
+                    v.vx *= 0.985;
+                    v.vy *= 0.985;
+                    v.vz *= 0.985;
+                }
+                posAttr.needsUpdate = true;
+                fw.points.material.opacity = fw.life;
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        /**
+         * ============================================================================
+         * WEB AUDIO API MUSIC BOX ("Jingle Bells")
+         * ============================================================================
+         */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let musicTimer = null;
+        let noteIndex = 0;
+
+        const MELODY_NOTES = [
+            { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.56 },
+            { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.56 },
+            { f: 659.25, d: 0.28 }, { f: 783.99, d: 0.28 }, { f: 523.25, d: 0.42 }, { f: 587.33, d: 0.16 }, { f: 659.25, d: 0.95 },
+
+            { f: 698.46, d: 0.28 }, { f: 698.46, d: 0.28 }, { f: 698.46, d: 0.42 }, { f: 698.46, d: 0.16 },
+            { f: 698.46, d: 0.28 }, { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.28 },
+            { f: 659.25, d: 0.28 }, { f: 587.33, d: 0.28 }, { f: 587.33, d: 0.28 }, { f: 659.25, d: 0.28 },
+            { f: 587.33, d: 0.56 }, { f: 783.99, d: 0.65 },
+
+            { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.56 },
+            { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.56 },
+            { f: 659.25, d: 0.28 }, { f: 783.99, d: 0.28 }, { f: 523.25, d: 0.42 }, { f: 587.33, d: 0.16 }, { f: 659.25, d: 0.95 },
+
+            { f: 698.46, d: 0.28 }, { f: 698.46, d: 0.28 }, { f: 698.46, d: 0.42 }, { f: 698.46, d: 0.16 },
+            { f: 698.46, d: 0.28 }, { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.28 }, { f: 659.25, d: 0.28 },
+            { f: 783.99, d: 0.28 }, { f: 783.99, d: 0.28 }, { f: 698.46, d: 0.28 }, { f: 587.33, d: 0.28 },
+            { f: 523.25, d: 1.1 }
+        ];
+
+        function playBellTone(freq, duration) {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc1.type = 'sine';
+            osc1.frequency.setValueAtTime(freq, now);
+
+            osc2.type = 'triangle';
+            osc2.frequency.setValueAtTime(freq * 2, now);
+
+            const osc2Gain = audioCtx.createGain();
+            osc2Gain.gain.setValueAtTime(0.18, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.16, now + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.0008, now + duration + 0.55);
+
+            osc1.connect(gain);
+            osc2.connect(osc2Gain);
+            osc2Gain.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + duration + 0.6);
+            osc2.stop(now + duration + 0.6);
+        }
+
+        function scheduleNextNote() {
+            if (!isMusicPlaying) return;
+            const note = MELODY_NOTES[noteIndex];
+            playBellTone(note.f, note.d);
+
+            noteIndex = (noteIndex + 1) % MELODY_NOTES.length;
+            musicTimer = setTimeout(scheduleNextNote, note.d * 1000);
+        }
+
+        function toggleMusic() {
+            const btnMusic = document.getElementById('btnMusic');
+            const musicIcon = document.getElementById('musicIcon');
+            const musicLabel = document.getElementById('musicLabel');
+
+            if (!isMusicPlaying) {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                isMusicPlaying = true;
+                musicIcon.textContent = '🔔';
+                musicLabel.textContent = 'Đang Phát Nhạc';
+                btnMusic.classList.add('bg-cyan-500/30', 'border-cyan-300');
+                scheduleNextNote();
+            } else {
+                isMusicPlaying = false;
+                clearTimeout(musicTimer);
+                musicIcon.textContent = '🔇';
+                musicLabel.textContent = 'Nhạc Chuông Noel';
+                btnMusic.classList.remove('bg-cyan-500/30', 'border-cyan-300');
+            }
+        }
+
+        /**
+         * ============================================================================
+         * UI BUTTON HANDLERS & WINDOW RESIZE
+         * ============================================================================
+         */
+        document.getElementById('btnTheme').addEventListener('click', () => {
+            currentThemeIdx = (currentThemeIdx + 1) % COLOR_THEMES.length;
+            const theme = COLOR_THEMES[currentThemeIdx];
+            document.getElementById('themeIcon').textContent = theme.icon;
+            document.getElementById('themeLabel').textContent = theme.name;
+            build3DChristmasTree();
+            spawn3DFirework(new THREE.Vector3(0, 7.8, 0));
+        });
+
+        document.getElementById('btnFireworks').addEventListener('click', () => {
+            const bursts = [
+                new THREE.Vector3(-4.5, 5.5, 2),
+                new THREE.Vector3(4.5, 5.8, -2),
+                new THREE.Vector3(0, 8.2, 0),
+                new THREE.Vector3(-3.5, 2.0, -3.5),
+                new THREE.Vector3(3.8, 2.5, 3.2)
+            ];
+            bursts.forEach((pos, idx) => {
+                setTimeout(() => spawn3DFirework(pos), idx * 180);
+            });
+        });
+
+        document.getElementById('btnAutoRotate').addEventListener('click', () => {
+            autoRotate = !autoRotate;
+            const btn = document.getElementById('btnAutoRotate');
+            const label = document.getElementById('rotateLabel');
+            const icon = document.getElementById('rotateIcon');
+
+            if (autoRotate) {
+                icon.textContent = '🔄';
+                label.textContent = 'Tự Xoay 360°';
+                btn.classList.add('bg-emerald-500/25', 'border-emerald-300/40', 'text-emerald-200');
+                btn.classList.remove('bg-white/15', 'border-white/20', 'text-slate-200');
+            } else {
+                icon.textContent = '⏸️';
+                label.textContent = 'Dừng Xoay';
+                btn.classList.remove('bg-emerald-500/25', 'border-emerald-300/40', 'text-emerald-200');
+                btn.classList.add('bg-white/15', 'border-white/20', 'text-slate-200');
+            }
+        });
+
+        document.getElementById('btnMusic').addEventListener('click', toggleMusic);
+
+        window.addEventListener('resize', () => {
+            if (!camera || !renderer) return;
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            updateCameraRadiusForViewport();
+        });
+
+        // Start 3D scene after window load
+        window.onload = function () {
+            init3DScene();
+            animate();
+            setTimeout(() => {
+                spawn3DFirework(new THREE.Vector3(0, 7.8, 0));
+            }, 600);
+        };
+    </script>
+</body>
+</html>
